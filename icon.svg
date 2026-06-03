@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#6ea8ff"/>
+  <rect x="76" y="96" width="360" height="360" rx="34" fill="#b9dcff"/>
+  <g fill="#45106a" stroke="#280647" stroke-width="14">
+    <rect x="106" y="126" width="88" height="88" rx="20"/>
+    <rect x="206" y="126" width="88" height="88" rx="20"/>
+    <rect x="306" y="126" width="88" height="88" rx="20"/>
+    <rect x="106" y="226" width="88" height="88" rx="20"/>
+    <rect x="206" y="226" width="88" height="88" rx="20"/>
+    <rect x="306" y="226" width="88" height="88" rx="20"/>
+    <rect x="106" y="326" width="88" height="88" rx="20"/>
+    <rect x="206" y="326" width="88" height="88" rx="20"/>
+    <rect x="306" y="326" width="88" height="88" rx="20"/>
+  </g>
+  <path d="M150 170 L250 270 L350 370" fill="none" stroke="#ff6437" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <g fill="#fff" font-family="Arial, sans-serif" font-size="68" font-weight="700" text-anchor="middle">
+    <text x="150" y="193">A</text>
+    <text x="250" y="293">M</text>
+    <text x="350" y="393">E</text>
+  </g>
+</svg>

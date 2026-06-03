@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#6fb9ff" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Palavras" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <title>Caçador de Palavras</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-panel">
+        <div>
+          <p class="label">Assistente de tabuleiro</p>
+          <h1>Caçador de Palavras</h1>
+        </div>
+        <button id="scanButton" class="icon-button" type="button" aria-label="Carregar print">
+          <span aria-hidden="true">+</span>
+        </button>
+        <input id="imageInput" type="file" accept="image/*" hidden />
+      </section>
+
+      <section class="board-panel" aria-label="Tabuleiro">
+        <div id="board" class="board"></div>
+        <svg id="pathLayer" class="path-layer" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </section>
+
+      <section id="scanPanel" class="scan-panel" hidden>
+        <div class="scan-head">
+          <div>
+            <p class="label">Print da rodada</p>
+            <h2 id="scanStatus">Analisando imagem</h2>
+          </div>
+          <button id="useScan" type="button" disabled>Usar letras</button>
+        </div>
+        <canvas id="scanCanvas" class="scan-canvas"></canvas>
+        <p id="scanHelp" class="field-help">
+          Se alguma letra sair errada, toque na casa correspondente no tabuleiro depois de usar as letras.
+        </p>
+      </section>
+
+      <section class="controls">
+        <div class="field-group">
+          <label for="lettersInput">Letras do tabuleiro</label>
+          <textarea
+            id="lettersInput"
+            rows="2"
+            spellcheck="false"
+            placeholder="Digite linha por linha: UFZRV MGOTA BIDHM PGMAE ANIJT"
+          ></textarea>
+          <p class="field-help">Leia cada linha da esquerda para a direita, de cima para baixo.</p>
+        </div>
+        <div class="button-row">
+          <button id="applyLetters" type="button">Nova rodada</button>
+          <button id="clearUsed" type="button">Limpar usadas</button>
+        </div>
+      </section>
+
+      <section class="results-panel">
+        <div class="results-head">
+          <div>
+            <p class="label">Sugestões válidas</p>
+            <h2><span id="resultCount">0</span> palavras</h2>
+          </div>
+          <label class="toggle">
+            <input id="hideUsed" type="checkbox" checked />
+            <span>Ocultar usadas</span>
+          </label>
+        </div>
+        <div id="wordList" class="word-list"></div>
+      </section>
+
+      <section class="notes">
+        <p>
+          No iPhone, apps comuns nao conseguem ler a tela de outro app em tempo real. Toque no +
+          para enviar um print, confirme as letras e toque numa palavra para ver o caminho.
+        </p>
+      </section>
+    </main>
+    <script src="./app.js" type="module"></script>
+  </body>
+</html>

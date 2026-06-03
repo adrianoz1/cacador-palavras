@@ -1,0 +1,291 @@
+:root {
+  color-scheme: dark;
+  --bg: #6ea8ff;
+  --bg-deep: #6c74f6;
+  --ink: #ffffff;
+  --muted: rgba(255, 255, 255, 0.72);
+  --tile: #46106c;
+  --tile-2: #37105a;
+  --tile-border: #2a0649;
+  --line: #ff6437;
+  --panel: rgba(17, 30, 74, 0.28);
+  --panel-strong: rgba(25, 24, 69, 0.58);
+  --shadow: 0 18px 44px rgba(30, 29, 91, 0.32);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(180deg, rgba(120, 209, 245, 0.9) 0%, rgba(97, 130, 255, 0.96) 56%, var(--bg-deep) 100%),
+    var(--bg);
+}
+
+button,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 620px);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+}
+
+.top-panel,
+.results-head,
+.button-row,
+.scan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.top-panel {
+  padding: 4px 4px 18px;
+}
+
+.label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+  line-height: 1;
+}
+
+h1 {
+  max-width: 13ch;
+  font-size: clamp(30px, 9vw, 48px);
+  font-weight: 900;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+.icon-button,
+button {
+  border: 0;
+  color: var(--ink);
+  background: var(--panel-strong);
+  box-shadow: var(--shadow);
+}
+
+.icon-button {
+  width: 52px;
+  height: 52px;
+  border-radius: 18px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.board-panel {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  padding: 6px;
+  background: rgba(183, 217, 255, 0.7);
+  box-shadow: var(--shadow);
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  aspect-ratio: 1;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border: 5px solid var(--tile-border);
+  border-radius: 15px;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--tile) 0%, var(--tile-2) 100%);
+  font-size: clamp(34px, 12vw, 64px);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: uppercase;
+  outline: 0;
+}
+
+.tile.active {
+  border-color: var(--line);
+  box-shadow: inset 0 0 0 3px rgba(255, 100, 55, 0.35);
+}
+
+.path-layer {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  pointer-events: none;
+}
+
+.path-line {
+  fill: none;
+  stroke: var(--line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.4;
+}
+
+.path-dot {
+  fill: var(--line);
+}
+
+.controls,
+.results-panel,
+.notes,
+.scan-panel {
+  margin-top: 14px;
+  border-radius: 14px;
+  padding: 14px;
+  background: var(--panel);
+  backdrop-filter: blur(18px);
+}
+
+.scan-panel[hidden] {
+  display: none;
+}
+
+.scan-head {
+  margin-bottom: 12px;
+}
+
+.scan-head h2 {
+  font-size: 20px;
+}
+
+.scan-canvas {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  border-radius: 10px;
+  background: rgba(37, 20, 83, 0.72);
+  object-fit: contain;
+}
+
+.field-group {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.field-help {
+  margin: -2px 0 0;
+  color: rgba(255, 255, 255, 0.66);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+textarea {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--ink);
+  background: rgba(37, 20, 83, 0.72);
+  text-transform: uppercase;
+}
+
+.button-row {
+  margin-top: 10px;
+}
+
+button {
+  min-height: 44px;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-weight: 800;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: #ff6437;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.word-card {
+  min-height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 10px;
+  color: var(--ink);
+  background: rgba(44, 14, 86, 0.72);
+  text-align: left;
+  box-shadow: none;
+}
+
+.word-card strong {
+  display: block;
+  font-size: 17px;
+  letter-spacing: 0;
+}
+
+.word-card span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.word-card.used {
+  opacity: 0.42;
+  text-decoration: line-through;
+}
+
+.notes {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.notes p {
+  margin: 0;
+}
+
+@media (min-width: 540px) {
+  .board {
+    gap: 10px;
+  }
+
+  .tile {
+    border-radius: 18px;
+  }
+}
